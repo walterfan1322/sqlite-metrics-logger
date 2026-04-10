@@ -1,0 +1,11 @@
+[Unit]
+Description=Run SQLite metrics logger every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+Persistent=true
+Unit=monitor-metrics-logger.service
+
+[Install]
+WantedBy=timers.target
+

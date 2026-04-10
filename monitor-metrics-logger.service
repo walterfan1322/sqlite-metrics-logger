@@ -1,0 +1,12 @@
+[Unit]
+Description=Collect Prometheus host metrics into SQLite
+After=network-online.target prometheus.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=$USER
+Group=$USER
+WorkingDirectory=/home/$USER/monitor-logger
+ExecStart=/usr/bin/python3 /home/$USER/monitor-logger/collect_metrics.py --prometheus-url http://127.0.0.1:9090 --db-path /home/$USER/monitor-logger/data/metrics.db
+
